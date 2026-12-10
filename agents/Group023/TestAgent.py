@@ -87,3 +87,6 @@ class MCTSRave(MCTSAgent):
 
 class MCTSBridge(MCTSAgent):
     EXECUTABLE = "hex_bridge"
+
+class MCTSLadder(MCTSAgent):
+    EXECUTABLE = "hex_ladder_v3"
