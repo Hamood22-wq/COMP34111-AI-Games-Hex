@@ -13,7 +13,7 @@
 namespace {
 
 constexpr double EXPLORATION = 1.41421356237;
-constexpr double RAVE_BIAS = 0.5;
+constexpr double RAVE_BIAS = 0.25;
 
 int opponent_of(int colour) {
     return colour == HexBoard::RED

@@ -6,6 +6,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <random>
 
 int main() {
     // Keep one MCTS agent alive while the game sends multiple requests.
@@ -37,6 +38,19 @@ int main() {
             if (colour != HexBoard::RED &&
                 colour != HexBoard::BLUE) {
                 std::cerr << "Invalid player colour\n";
+                continue;
+            }
+
+            // Choose a move that either won't be swappe, or only offers a small advantage, on turn 1
+
+            if(std::stoi(fields[3]) == 1 && board.empty_count() == 121){
+                const std::vector<HexMove> opening_moves = {
+                    {10,0}, {2,1}, {8,1}, {0,2}, {5,2}, {10,2}, {0,3}, {10,3}, {10,4}, {0,5}, {10,5}, {0,6}, {0,7}, {10,7}, {0,8}, {5,8}, {10,8}, {2,9}, {8,9}, {0,10}
+                };
+
+                std::mt19937 rng(std::random_device{}());
+                HexMove open = opening_moves[std::uniform_int_distribution<int>(0, opening_moves.size() - 1)(rng)];
+                std::cout << open.x << "," << open.y << std::endl;
                 continue;
             }
 
