@@ -87,3 +87,11 @@ class MCTSRave(MCTSAgent):
 
 class MCTSBridge(MCTSAgent):
     EXECUTABLE = "hex_bridge"
+
+class MCTSShortPath(MCTSAgent):
+    EXECUTABLE = "hex_shortpath"
+
+
+class MCTSLocal(MCTSAgent):
+    EXECUTABLE = "hex_local"
+    
