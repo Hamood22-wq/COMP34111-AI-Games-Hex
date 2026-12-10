@@ -1,4 +1,5 @@
 #include "MCTS.h"
+#include "Heuristics.h"
 
 #include <algorithm>
 #include <cmath>
