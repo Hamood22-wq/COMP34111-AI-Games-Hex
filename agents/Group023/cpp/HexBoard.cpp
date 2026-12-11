@@ -231,32 +231,6 @@ int HexBoard::empty_count() const {
     );
 }
 
-std::string HexBoard::to_string() const {
-    std::ostringstream output;
-
-    for (int x = 0; x < SIZE; ++x) {
-        for (int y = 0; y < SIZE; ++y) {
-            int value = at(x, y);
-
-            char symbol = '0';
-
-            if (value == RED) {
-                symbol = 'R';
-            } else if (value == BLUE) {
-                symbol = 'B';
-            }
-
-            output << symbol;
-        }
-
-        if (x != SIZE - 1) {
-            output << ',';
-        }
-    }
-
-    return output.str();
-}
-
 HexBoard HexBoard::from_protocol(const std::string& input) {
     HexBoard board;
 
