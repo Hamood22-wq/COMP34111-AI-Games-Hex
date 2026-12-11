@@ -1,0 +1,316 @@
+RAVE BIAS EXPERIMENT
+===================
+Games per bias: 50
+Bias values: [0.001, 0.0005, 0.00025, 0.000125, 6.25e-05]
+Opponent: Basic MCTS baseline
+
+
+BIAS: 0.001
+--------------------------------------------------
+Game 001 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261212 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_001.log
+Game 002 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261213 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_002.log
+Game 003 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261214 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_003.log
+Game 004 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261215 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_004.log
+Game 005 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261216 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_005.log
+Game 006 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261217 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_006.log
+Game 007 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261218 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_007.log
+Game 008 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261219 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_008.log
+Game 009 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261220 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_009.log
+Game 010 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261221 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_010.log
+Game 011 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261222 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_011.log
+Game 012 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261223 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_012.log
+Game 013 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261224 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_013.log
+Game 014 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261225 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_014.log
+Game 015 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261226 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_015.log
+Game 016 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261227 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_016.log
+Game 017 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261228 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_017.log
+Game 018 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261229 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_018.log
+Game 019 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261230 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_019.log
+Game 020 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261231 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_020.log
+Game 021 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261232 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_021.log
+Game 022 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261233 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_022.log
+Game 023 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261234 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_023.log
+Game 024 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261235 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_024.log
+Game 025 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261236 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_025.log
+Game 026 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261237 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_026.log
+Game 027 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261238 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_027.log
+Game 028 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261239 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_028.log
+Game 029 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261240 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_029.log
+Game 030 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261241 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_030.log
+Game 031 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261242 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_031.log
+Game 032 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261243 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_032.log
+Game 033 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261244 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_033.log
+Game 034 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261245 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_034.log
+Game 035 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261246 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_035.log
+Game 036 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261247 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_036.log
+Game 037 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261248 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_037.log
+Game 038 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261249 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_038.log
+Game 039 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261250 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_039.log
+Game 040 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261251 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_040.log
+Game 041 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261252 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_041.log
+Game 042 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261253 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_042.log
+Game 043 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261254 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_043.log
+Game 044 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261255 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_044.log
+Game 045 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261256 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_045.log
+Game 046 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261257 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_046.log
+Game 047 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261258 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_047.log
+Game 048 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261259 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_048.log
+Game 049 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20261260 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_049.log
+Game 050 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20261261 | Exit code: 0 | Log: rave_experiment_logs/bias_0p001_game_050.log
+
+RESULTS
+RAVE wins: 50
+Baseline wins: 0
+Unknown results: 0
+RAVE overall win rate: 100.00% (50/50)
+RAVE wins as Red: 25 (100.00%)
+RAVE wins as Blue: 25 (100.00%)
+
+
+BIAS: 0.0005
+--------------------------------------------------
+Game 001 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262212 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_001.log
+Game 002 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262213 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_002.log
+Game 003 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262214 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_003.log
+Game 004 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262215 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_004.log
+Game 005 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262216 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_005.log
+Game 006 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262217 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_006.log
+Game 007 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262218 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_007.log
+Game 008 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262219 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_008.log
+Game 009 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262220 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_009.log
+Game 010 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262221 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_010.log
+Game 011 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262222 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_011.log
+Game 012 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262223 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_012.log
+Game 013 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262224 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_013.log
+Game 014 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262225 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_014.log
+Game 015 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262226 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_015.log
+Game 016 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262227 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_016.log
+Game 017 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262228 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_017.log
+Game 018 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262229 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_018.log
+Game 019 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262230 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_019.log
+Game 020 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262231 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_020.log
+Game 021 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262232 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_021.log
+Game 022 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262233 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_022.log
+Game 023 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262234 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_023.log
+Game 024 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262235 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_024.log
+Game 025 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262236 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_025.log
+Game 026 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262237 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_026.log
+Game 027 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262238 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_027.log
+Game 028 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262239 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_028.log
+Game 029 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262240 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_029.log
+Game 030 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262241 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_030.log
+Game 031 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262242 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_031.log
+Game 032 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262243 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_032.log
+Game 033 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262244 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_033.log
+Game 034 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262245 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_034.log
+Game 035 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262246 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_035.log
+Game 036 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262247 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_036.log
+Game 037 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262248 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_037.log
+Game 038 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262249 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_038.log
+Game 039 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262250 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_039.log
+Game 040 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262251 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_040.log
+Game 041 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262252 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_041.log
+Game 042 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262253 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_042.log
+Game 043 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262254 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_043.log
+Game 044 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262255 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_044.log
+Game 045 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262256 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_045.log
+Game 046 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262257 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_046.log
+Game 047 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262258 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_047.log
+Game 048 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262259 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_048.log
+Game 049 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20262260 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_049.log
+Game 050 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20262261 | Exit code: 0 | Log: rave_experiment_logs/bias_0p0005_game_050.log
+
+RESULTS
+RAVE wins: 50
+Baseline wins: 0
+Unknown results: 0
+RAVE overall win rate: 100.00% (50/50)
+RAVE wins as Red: 25 (100.00%)
+RAVE wins as Blue: 25 (100.00%)
+
+
+BIAS: 0.00025
+--------------------------------------------------
+Game 001 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263212 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_001.log
+Game 002 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263213 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_002.log
+Game 003 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263214 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_003.log
+Game 004 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263215 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_004.log
+Game 005 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263216 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_005.log
+Game 006 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263217 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_006.log
+Game 007 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263218 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_007.log
+Game 008 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263219 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_008.log
+Game 009 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263220 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_009.log
+Game 010 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263221 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_010.log
+Game 011 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263222 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_011.log
+Game 012 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263223 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_012.log
+Game 013 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263224 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_013.log
+Game 014 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263225 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_014.log
+Game 015 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263226 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_015.log
+Game 016 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263227 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_016.log
+Game 017 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263228 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_017.log
+Game 018 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263229 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_018.log
+Game 019 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263230 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_019.log
+Game 020 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263231 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_020.log
+Game 021 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263232 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_021.log
+Game 022 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263233 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_022.log
+Game 023 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263234 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_023.log
+Game 024 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263235 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_024.log
+Game 025 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263236 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_025.log
+Game 026 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263237 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_026.log
+Game 027 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263238 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_027.log
+Game 028 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263239 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_028.log
+Game 029 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263240 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_029.log
+Game 030 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263241 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_030.log
+Game 031 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263242 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_031.log
+Game 032 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263243 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_032.log
+Game 033 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263244 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_033.log
+Game 034 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263245 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_034.log
+Game 035 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263246 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_035.log
+Game 036 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263247 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_036.log
+Game 037 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263248 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_037.log
+Game 038 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263249 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_038.log
+Game 039 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263250 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_039.log
+Game 040 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263251 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_040.log
+Game 041 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263252 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_041.log
+Game 042 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263253 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_042.log
+Game 043 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263254 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_043.log
+Game 044 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263255 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_044.log
+Game 045 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263256 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_045.log
+Game 046 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263257 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_046.log
+Game 047 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263258 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_047.log
+Game 048 | RAVE started BLUE | Winner: BASE | Status: WIN | Seed: 20263259 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_048.log
+Game 049 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20263260 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_049.log
+Game 050 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20263261 | Exit code: 0 | Log: rave_experiment_logs/bias_0p00025_game_050.log
+
+RESULTS
+RAVE wins: 49
+Baseline wins: 1
+Unknown results: 0
+RAVE overall win rate: 98.00% (49/50)
+RAVE wins as Red: 25 (100.00%)
+RAVE wins as Blue: 24 (96.00%)
+
+
+BIAS: 0.000125
+--------------------------------------------------
+Game 001 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264212 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_001.log
+Game 002 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264213 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_002.log
+Game 003 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264214 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_003.log
+Game 004 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264215 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_004.log
+Game 005 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264216 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_005.log
+Game 006 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264217 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_006.log
+Game 007 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264218 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_007.log
+Game 008 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264219 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_008.log
+Game 009 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264220 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_009.log
+Game 010 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264221 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_010.log
+Game 011 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264222 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_011.log
+Game 012 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264223 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_012.log
+Game 013 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264224 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_013.log
+Game 014 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264225 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_014.log
+Game 015 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264226 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_015.log
+Game 016 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264227 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_016.log
+Game 017 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264228 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_017.log
+Game 018 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264229 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_018.log
+Game 019 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264230 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_019.log
+Game 020 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264231 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_020.log
+Game 021 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264232 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_021.log
+Game 022 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264233 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_022.log
+Game 023 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264234 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_023.log
+Game 024 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264235 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_024.log
+Game 025 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264236 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_025.log
+Game 026 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264237 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_026.log
+Game 027 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264238 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_027.log
+Game 028 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264239 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_028.log
+Game 029 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264240 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_029.log
+Game 030 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264241 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_030.log
+Game 031 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264242 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_031.log
+Game 032 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264243 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_032.log
+Game 033 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264244 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_033.log
+Game 034 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264245 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_034.log
+Game 035 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264246 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_035.log
+Game 036 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264247 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_036.log
+Game 037 | RAVE started RED | Winner: BASE | Status: WIN | Seed: 20264248 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_037.log
+Game 038 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264249 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_038.log
+Game 039 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264250 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_039.log
+Game 040 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264251 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_040.log
+Game 041 | RAVE started RED | Winner: BASE | Status: WIN | Seed: 20264252 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_041.log
+Game 042 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264253 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_042.log
+Game 043 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264254 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_043.log
+Game 044 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264255 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_044.log
+Game 045 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264256 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_045.log
+Game 046 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264257 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_046.log
+Game 047 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264258 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_047.log
+Game 048 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264259 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_048.log
+Game 049 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20264260 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_049.log
+Game 050 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20264261 | Exit code: 0 | Log: rave_experiment_logs/bias_0p000125_game_050.log
+
+RESULTS
+RAVE wins: 48
+Baseline wins: 2
+Unknown results: 0
+RAVE overall win rate: 96.00% (48/50)
+RAVE wins as Red: 23 (92.00%)
+RAVE wins as Blue: 25 (100.00%)
+
+
+BIAS: 6.25e-05
+--------------------------------------------------
+Game 001 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265212 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_001.log
+Game 002 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265213 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_002.log
+Game 003 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265214 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_003.log
+Game 004 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265215 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_004.log
+Game 005 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265216 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_005.log
+Game 006 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265217 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_006.log
+Game 007 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265218 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_007.log
+Game 008 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265219 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_008.log
+Game 009 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265220 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_009.log
+Game 010 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265221 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_010.log
+Game 011 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265222 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_011.log
+Game 012 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265223 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_012.log
+Game 013 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265224 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_013.log
+Game 014 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265225 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_014.log
+Game 015 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265226 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_015.log
+Game 016 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265227 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_016.log
+Game 017 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265228 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_017.log
+Game 018 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265229 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_018.log
+Game 019 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265230 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_019.log
+Game 020 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265231 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_020.log
+Game 021 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265232 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_021.log
+Game 022 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265233 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_022.log
+Game 023 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265234 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_023.log
+Game 024 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265235 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_024.log
+Game 025 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265236 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_025.log
+Game 026 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265237 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_026.log
+Game 027 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265238 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_027.log
+Game 028 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265239 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_028.log
+Game 029 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265240 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_029.log
+Game 030 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265241 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_030.log
+Game 031 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265242 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_031.log
+Game 032 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265243 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_032.log
+Game 033 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265244 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_033.log
+Game 034 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265245 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_034.log
+Game 035 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265246 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_035.log
+Game 036 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265247 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_036.log
+Game 037 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265248 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_037.log
+Game 038 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265249 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_038.log
+Game 039 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265250 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_039.log
+Game 040 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265251 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_040.log
+Game 041 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265252 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_041.log
+Game 042 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265253 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_042.log
+Game 043 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265254 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_043.log
+Game 044 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265255 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_044.log
+Game 045 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265256 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_045.log
+Game 046 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265257 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_046.log
+Game 047 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265258 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_047.log
+Game 048 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265259 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_048.log
+Game 049 | RAVE started RED | Winner: RAVE | Status: WIN | Seed: 20265260 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_049.log
+Game 050 | RAVE started BLUE | Winner: RAVE | Status: WIN | Seed: 20265261 | Exit code: 0 | Log: rave_experiment_logs/bias_6p25e-05_game_050.log
+
+RESULTS
+RAVE wins: 50
+Baseline wins: 0
+Unknown results: 0
+RAVE overall win rate: 100.00% (50/50)
+RAVE wins as Red: 25 (100.00%)
+RAVE wins as Blue: 25 (100.00%)
+

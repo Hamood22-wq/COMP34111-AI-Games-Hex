@@ -1,9 +1,11 @@
+
 #include "MCTS.h"
 #include "Heuristics.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <memory>
 #include <random>
 #include <stdexcept>
@@ -13,7 +15,7 @@
 namespace {
 
 constexpr double EXPLORATION = 1.41421356237;
-constexpr double RAVE_BIAS = 0.25;
+double RAVE_BIAS = 0.00025;
 
 int opponent_of(int colour) {
     return colour == HexBoard::RED
@@ -72,9 +74,8 @@ double uct_score(
         return 1e9;
     }
 
-    // Child wins and parent AMAF statistics use the same player perspective.
     double normal_win_rate =
-        (child.wins / child.visits);
+        child.wins / child.visits;
 
     int id = cell_index(child.move);
 
@@ -85,16 +86,14 @@ double uct_score(
 
     if (rave_visits > 0) {
         rave_win_rate =
-            (
-                parent.amaf_wins[id] / rave_visits
-            );
+            parent.amaf_wins[id] / rave_visits;
 
         double v = child.visits;
         double a = rave_visits;
-        double bias = RAVE_BIAS;
 
+        // Cazenave & Saffidine (2010) RAVE bias formula.
         beta = a / (
-            v + a + 4.0 * v * a * bias * bias
+            a + v + a * v * RAVE_BIAS
         );
     }
 
@@ -112,6 +111,7 @@ double uct_score(
 
     return blended_win_rate + exploration;
 }
+
 Node* best_child(Node& node) {
     Node* best = nullptr;
     double best_score = -1e100;
@@ -153,9 +153,7 @@ int simulate_game(
     std::vector<PlayedMove>& history
 ) {
     while (board.empty_count() > 0) {
-        HexMove move = rollout_move(
-            board, rng
-        );
+        HexMove move = rollout_move(board, rng);
 
         if (move.x < 0 ||
             !board.play(move, colour_to_move)) {
@@ -184,6 +182,25 @@ MCTS::MCTS(int simulations, std::uint32_t seed)
         throw std::invalid_argument(
             "MCTS simulations must be positive"
         );
+    }
+
+    // Read RAVE bias from the environment.
+    const char* bias_env = std::getenv("RAVE_BIAS");
+
+    if (bias_env != nullptr) {
+        char* end = nullptr;
+        double bias = std::strtod(bias_env, &end);
+
+        if (end == bias_env ||
+            *end != '\0' ||
+            !std::isfinite(bias) ||
+            bias < 0.0) {
+            throw std::invalid_argument(
+                "Invalid RAVE_BIAS environment variable"
+            );
+        }
+
+        RAVE_BIAS = bias;
     }
 }
 
@@ -320,8 +337,6 @@ HexMove MCTS::choose_move(
                 node->wins += 0.5;
             }
 
-            // At this node, the next player to move is
-            // the opponent of the player who just moved.
             int amaf_colour =
                 opponent_of(node->player_just_moved);
 
