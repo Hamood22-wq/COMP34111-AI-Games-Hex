@@ -46,22 +46,7 @@ bool HexBoard::play(const HexMove& move, int colour) {
 }
 
 std::vector<HexMove> HexBoard::neighbours(int x, int y) const {
-    static const int dx[6] = {-1, -1, 0, 1, 1, 0};
-    static const int dy[6] = {0, 1, 1, 0, -1, -1};
-
-    std::vector<HexMove> result;
-    result.reserve(6);
-
-    for (int i = 0; i < 6; ++i) {
-        int nx = x + dx[i];
-        int ny = y + dy[i];
-
-        if (in_bounds(nx, ny)) {
-            result.push_back({nx, ny});
-        }
-    }
-
-    return result;
+    return NEIGHBOUR_TABLE[x][y];
 }
 
 std::vector<HexMove> HexBoard::legal_moves() const {
