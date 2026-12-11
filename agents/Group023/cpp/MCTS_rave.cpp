@@ -10,9 +10,8 @@
 #include <utility>
 #include <vector>
 
-namespace {
 
-constexpr double EXPLORATION = 1.41421356237;
+constexpr double EXPLORATION = 1.41421356237; //root 2
 constexpr double RAVE_BIAS = 0.25;
 
 int opponent_of(int colour) {
@@ -91,11 +90,8 @@ double uct_score(
 
         double v = child.visits;
         double a = rave_visits;
-        double bias = RAVE_BIAS;
-
-        beta = a / (
-            v + a + 4.0 * v * a * bias * bias
-        );
+        
+        beta = a / (a + v + (a * v * RAVE_BIAS));
     }
 
     double blended_win_rate =
@@ -174,11 +170,10 @@ int simulate_game(
     return HexBoard::EMPTY;
 }
 
-} // namespace
-
 MCTS::MCTS(int simulations, std::uint32_t seed)
     : simulations_(simulations),
-      seed_(seed) {
+      seed_(std::random_device{}()),
+      rng_(seed_) {
 
     if (simulations_ <= 0) {
         throw std::invalid_argument(
@@ -191,16 +186,6 @@ HexMove MCTS::choose_move(
     const HexBoard& board,
     int colour
 ) {
-    if (colour != HexBoard::RED &&
-        colour != HexBoard::BLUE) {
-        throw std::invalid_argument("Invalid player colour");
-    }
-
-    std::vector<HexMove> legal = board.legal_moves();
-
-    if (legal.empty()) {
-        return {-1, -1};
-    }
 
     HexMove tactical_move;
 
@@ -213,8 +198,6 @@ HexMove MCTS::choose_move(
             board, colour, tactical_move)) {
         return tactical_move;
     }
-
-    std::mt19937 rng(seed_);
 
     Node root(
         board,
@@ -270,7 +253,7 @@ HexMove MCTS::choose_move(
                 ) - 1
             );
 
-            int selected = distribution(rng);
+            int selected = distribution(rng_);
 
             HexMove move = node->untried_moves[selected];
 
@@ -305,7 +288,7 @@ HexMove MCTS::choose_move(
             result = simulate_game(
                 simulation_board,
                 player_to_move,
-                rng,
+                rng_,
                 history
             );
         }
@@ -358,5 +341,6 @@ HexMove MCTS::choose_move(
         }
     }
 
+    std::vector<HexMove> legal = board.legal_moves();
     return best != nullptr ? best->move : legal.front();
 }

@@ -4,6 +4,7 @@
 #include "HexBoard.h"
 
 #include <cstdint>
+#include <random>
 
 class MCTS {
 public:
@@ -20,6 +21,7 @@ public:
 private:
     int simulations_;
     std::uint32_t seed_;
+    std::mt19937 rng_;
 };
 
 #endif

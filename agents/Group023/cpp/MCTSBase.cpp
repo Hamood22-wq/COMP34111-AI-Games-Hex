@@ -9,9 +9,7 @@
 #include <utility>
 #include <vector>
 
-namespace {
-
-constexpr double EXPLORATION = 1.41421356237;
+constexpr double EXPLORATION = 1.41421356237; //root 2
 
 int opponent_of(int colour) {
     return colour == HexBoard::RED
@@ -123,11 +121,10 @@ int simulate_game(
     return HexBoard::EMPTY;
 }
 
-}
-
 MCTS::MCTS(int simulations, std::uint32_t seed)
     : simulations_(simulations),
-      seed_(seed) {
+      seed_(std::random_device{}()),
+      rng_(seed_) {
 
     if (simulations_ <= 0) {
         throw std::invalid_argument(
@@ -140,16 +137,6 @@ HexMove MCTS::choose_move(
     const HexBoard& board,
     int colour
 ) {
-    if (colour != HexBoard::RED &&
-        colour != HexBoard::BLUE) {
-        throw std::invalid_argument("Invalid player colour");
-    }
-
-    std::vector<HexMove> legal = board.legal_moves();
-
-    if (legal.empty()) {
-        return {-1, -1};
-    }
 
     HexMove tactical_move;
 
@@ -162,8 +149,6 @@ HexMove MCTS::choose_move(
             board, colour, tactical_move)) {
         return tactical_move;
     }
-
-    std::mt19937 rng(seed_);
 
     Node root(
         board,
@@ -210,7 +195,7 @@ HexMove MCTS::choose_move(
                 ) - 1
             );
 
-            int selected = distribution(rng);
+            int selected = distribution(rng_);
 
             HexMove move = node->untried_moves[selected];
 
@@ -241,7 +226,7 @@ HexMove MCTS::choose_move(
             result = simulate_game(
                 simulation_board,
                 player_to_move,
-                rng
+                rng_
             );
         }
 
@@ -267,5 +252,6 @@ HexMove MCTS::choose_move(
         }
     }
 
+    std::vector<HexMove> legal = board.legal_moves();
     return best != nullptr ? best->move : legal.front();
 }
