@@ -11,10 +11,84 @@
 
 constexpr double EXPLORATION = 1.41421356237; //root 2
 
+constexpr double BRIDGE_PRESERVE = -10;
+constexpr double BRIDGE_COMPLETE = 10;
+constexpr double OP_BRIDGE_AVOID = -5;
+constexpr double OP_BRIDGE_BLOCK = 5;
+
+struct Bridge {
+    HexMove endpoint1;
+    HexMove endpoint2;
+    HexMove gap1;
+    HexMove gap2;
+    int colour;
+};
+
 int opponent_of(int colour) {
     return colour == HexBoard::RED
         ? HexBoard::BLUE
         : HexBoard::RED;
+}
+
+std::vector<Bridge> find_bridges(const HexBoard& board) {
+    std::vector<Bridge> found;
+
+    for (int x = 0; x < HexBoard::SIZE; x++) {
+        for (int y = 0; y < HexBoard::SIZE; y++) {
+            int colour = board.at(x, y);
+
+            if (colour == HexBoard::EMPTY) {
+                continue;
+            }
+
+            for (const HexMove& endpoint : board.bridges(x, y)) {
+                int ex = endpoint.x;
+                int ey = endpoint.y;
+
+                if (board.at(ex, ey) != colour) {
+                    continue;
+                }
+
+                //this avoids using both directions of bridge detection
+                int first_index = x * HexBoard::SIZE + y;
+                int second_index = ex * HexBoard::SIZE + ey;
+
+                if (first_index >= second_index) {
+                    continue;
+                }
+
+                std::vector<HexMove> common;
+
+                const auto& neighbours1 = board.neighbours(x, y);
+                const auto& neighbours2 = board.neighbours(ex, ey);
+
+                //finds gaps for bridge using neighbour overlap
+                for (const HexMove& n1 : neighbours1) {
+                    for (const HexMove& n2 : neighbours2) {
+                        if (n1.x == n2.x && n1.y == n2.y) {
+                            common.push_back(n1);
+                            break;
+                        }
+                    }
+                }
+
+                if (common.size() != 2) {
+                    continue;
+                }
+
+                //add to list of bridges
+                found.push_back({
+                    {x, y},
+                    {ex, ey},
+                    common[0],
+                    common[1],
+                    colour
+                });
+            }
+        }
+    }
+
+    return found;
 }
 
 struct Node {
@@ -42,10 +116,7 @@ struct Node {
     }
 };
 
-double uct_score(
-    const Node& parent,
-    const Node& child
-) {
+double uct_score(const Node& parent, const Node& child) {
     if (child.visits == 0) {
         return 1e9;
     }
@@ -62,6 +133,48 @@ double uct_score(
         );
 
     return win_rate + exploration;
+}
+
+double bridge_move_score(const HexBoard& board, const HexMove& move, int player_to_move, const std::vector<Bridge>& bridges) {
+    double score = 0.0;
+
+    for (const Bridge& bridge : bridges) {
+        bool is_gap1 =
+            move.x == bridge.gap1.x &&
+            move.y == bridge.gap1.y;
+
+        bool is_gap2 =
+            move.x == bridge.gap2.x &&
+            move.y == bridge.gap2.y;
+
+        if (!is_gap1 && !is_gap2) {
+            continue;
+        }
+
+        const HexMove& other_gap =
+            is_gap1 ? bridge.gap2 : bridge.gap1;
+
+        int other_colour = board.at(
+            other_gap.x,
+            other_gap.y
+        );
+
+        if (bridge.colour == player_to_move) {
+            if (other_colour == opponent_of(player_to_move)) {
+                score += BRIDGE_COMPLETE;
+            } else if (other_colour == HexBoard::EMPTY) {
+                score += BRIDGE_PRESERVE;
+            }
+        } else {
+            if (other_colour == player_to_move) {
+                score += OP_BRIDGE_BLOCK;
+            } else if (other_colour == HexBoard::EMPTY) {
+                score += OP_BRIDGE_AVOID;
+            }
+        }
+    }
+
+    return score;
 }
 
 Node* best_child(Node& node) {
@@ -188,14 +301,38 @@ HexMove MCTS::choose_move(
         if (!node->untried_moves.empty() &&
             simulation_board.winner() == HexBoard::EMPTY) {
 
+            std::vector<Bridge> bridges =
+                find_bridges(simulation_board);
+
+            double best_score = -1e100;
+            std::vector<int> best_indices;
+
+            for (int i = 0;
+                i < static_cast<int>(node->untried_moves.size());
+                ++i) {
+
+                double score = bridge_move_score(
+                    simulation_board,
+                    node->untried_moves[i],
+                    player_to_move,
+                    bridges
+                );
+
+                if (score > best_score) {
+                    best_score = score;
+                    best_indices.clear();
+                    best_indices.push_back(i);
+                } else if (score == best_score) {
+                    best_indices.push_back(i);
+                }
+            }
+
             std::uniform_int_distribution<int> distribution(
                 0,
-                static_cast<int>(
-                    node->untried_moves.size()
-                ) - 1
+                static_cast<int>(best_indices.size()) - 1
             );
 
-            int selected = distribution(rng_);
+            int selected = best_indices[distribution(rng_)];
 
             HexMove move = node->untried_moves[selected];
 

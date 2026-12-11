@@ -45,8 +45,12 @@ bool HexBoard::play(const HexMove& move, int colour) {
     return true;
 }
 
-std::vector<HexMove> HexBoard::neighbours(int x, int y) const {
+const std::vector<HexMove>& HexBoard::neighbours(int x, int y) const {
     return NEIGHBOUR_TABLE[x][y];
+}
+
+const std::vector<HexMove>& HexBoard::bridges(int x, int y) const {
+    return BRIDGE_TABLE[x][y];
 }
 
 std::vector<HexMove> HexBoard::legal_moves() const {
