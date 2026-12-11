@@ -10,7 +10,7 @@
 
 int main() {
     // Keep one MCTS agent alive while the game sends multiple requests.
-    MCTS agent(2000, 42);
+    MCTS agent(10000, 42);
 
     std::string line;
 
