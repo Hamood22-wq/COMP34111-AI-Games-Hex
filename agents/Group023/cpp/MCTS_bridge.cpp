@@ -9,7 +9,8 @@
 #include <utility>
 #include <vector>
 
-constexpr double EXPLORATION = 1.41421356237; //root 2
+constexpr double EXPLORATION = 1.41421356237;
+constexpr double BRIDGE_BIAS = 0.1;
 
 constexpr double BRIDGE_PRESERVE = -10;
 constexpr double BRIDGE_COMPLETE = 10;
@@ -62,7 +63,6 @@ std::vector<Bridge> find_bridges(const HexBoard& board) {
                 const auto& neighbours1 = board.neighbours(x, y);
                 const auto& neighbours2 = board.neighbours(ex, ey);
 
-                //finds gaps for bridge using neighbour overlap
                 for (const HexMove& n1 : neighbours1) {
                     for (const HexMove& n2 : neighbours2) {
                         if (n1.x == n2.x && n1.y == n2.y) {
@@ -97,6 +97,7 @@ struct Node {
 
     int visits = 0;
     double wins = 0.0;
+    double heuristic_score = 0.0;
 
     Node* parent = nullptr;
 
@@ -107,10 +108,12 @@ struct Node {
         const HexBoard& board,
         HexMove move,
         int player_just_moved,
-        Node* parent
+        Node* parent,
+        double heuristic_score
     )
         : move(move),
           player_just_moved(player_just_moved),
+          heuristic_score(heuristic_score),
           parent(parent),
           untried_moves(board.legal_moves()) {
     }
@@ -132,7 +135,12 @@ double uct_score(const Node& parent, const Node& child) {
             ) / child.visits
         );
 
-    return win_rate + exploration;
+    double bridge_bonus =
+        BRIDGE_BIAS *
+        child.heuristic_score /
+        (child.visits + 1.0);
+
+    return win_rate + exploration + bridge_bonus;
 }
 
 double bridge_move_score(const HexBoard& board, const HexMove& move, int player_to_move, const std::vector<Bridge>& bridges) {
@@ -250,7 +258,7 @@ HexMove MCTS::choose_move(
     const HexBoard& board,
     int colour
 ) {
-    
+
     HexMove tactical_move;
 
     if (Heuristics::find_winning_move(
@@ -267,7 +275,8 @@ HexMove MCTS::choose_move(
         board,
         {-1, -1},
         opponent_of(colour),
-        nullptr
+        nullptr,
+        0.0
     );
 
     for (int iteration = 0;
@@ -304,37 +313,21 @@ HexMove MCTS::choose_move(
             std::vector<Bridge> bridges =
                 find_bridges(simulation_board);
 
-            double best_score = -1e100;
-            std::vector<int> best_indices;
-
-            for (int i = 0;
-                i < static_cast<int>(node->untried_moves.size());
-                ++i) {
-
-                double score = bridge_move_score(
-                    simulation_board,
-                    node->untried_moves[i],
-                    player_to_move,
-                    bridges
-                );
-
-                if (score > best_score) {
-                    best_score = score;
-                    best_indices.clear();
-                    best_indices.push_back(i);
-                } else if (score == best_score) {
-                    best_indices.push_back(i);
-                }
-            }
-
             std::uniform_int_distribution<int> distribution(
                 0,
-                static_cast<int>(best_indices.size()) - 1
+                static_cast<int>(node->untried_moves.size()) - 1
             );
 
-            int selected = best_indices[distribution(rng_)];
+            int selected = distribution(rng_);
 
             HexMove move = node->untried_moves[selected];
+
+            double heuristic_score = bridge_move_score(
+                simulation_board,
+                move,
+                player_to_move,
+                bridges
+            );
 
             node->untried_moves.erase(
                 node->untried_moves.begin() + selected
@@ -346,7 +339,8 @@ HexMove MCTS::choose_move(
                 simulation_board,
                 move,
                 player_to_move,
-                node
+                node,
+                heuristic_score
             );
 
             Node* child_pointer = child.get();
