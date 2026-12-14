@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <deque>
 #include <cmath>
 #include <memory>
 #include <random>
@@ -11,15 +12,71 @@
 #include <utility>
 #include <vector>
 
-constexpr double EXPLORATION = 1.41421356237;
-constexpr double ATTACK_WEIGHT = 5.0;
-constexpr double DEFENCE_WEIGHT = 4.0;
-constexpr double PROGRESSIVE_BIAS = 0.25;
+namespace {
 
-using RootScores = std::array<double, HexBoard::SIZE * HexBoard::SIZE>;
+// Configurable parameters for experiments.
+#ifndef SP_WIDENING
+#define SP_WIDENING 2.0
+#endif
 
-int cell_index(const HexMove& move) {
-    return move.x * HexBoard::SIZE + move.y;
+#ifndef SP_EXPLORATION
+#define SP_EXPLORATION 0.5
+#endif
+
+#ifndef SP_ATTACK
+#define SP_ATTACK 5.0
+#endif
+
+#ifndef SP_DEFENCE
+#define SP_DEFENCE 4.0
+#endif
+
+#ifndef SP_MOBILITY
+#define SP_MOBILITY 0.25
+#endif
+
+#ifndef SP_DEEP_LEVELS
+#define SP_DEEP_LEVELS 2
+#endif
+
+#ifndef SP_DEEP_WIDENING
+#define SP_DEEP_WIDENING 2.0
+#endif
+
+#ifndef SP_ROLLOUT_PLIES
+#define SP_ROLLOUT_PLIES 0
+#endif
+
+#ifndef SP_ROLLOUT_SAMPLE
+#define SP_ROLLOUT_SAMPLE 6
+#endif
+
+constexpr double WIDENING_CONSTANT = SP_WIDENING;
+constexpr double EXPLORATION = SP_EXPLORATION;
+constexpr double ATTACK_WEIGHT = SP_ATTACK;
+constexpr double DEFENCE_WEIGHT = SP_DEFENCE;
+constexpr double MOBILITY_WEIGHT = SP_MOBILITY;
+
+constexpr int DEEP_LEVELS = SP_DEEP_LEVELS;
+constexpr double DEEP_WIDENING = SP_DEEP_WIDENING;
+
+constexpr int ROLLOUT_PLIES = SP_ROLLOUT_PLIES;
+constexpr int ROLLOUT_SAMPLE = SP_ROLLOUT_SAMPLE;
+
+static_assert(
+    ROLLOUT_SAMPLE > 0 &&
+    ROLLOUT_PLIES >= 0 &&
+    DEEP_LEVELS >= 0
+);
+
+constexpr int SIZE = HexBoard::SIZE;
+constexpr int CELLS = SIZE * SIZE;
+constexpr int INF = CELLS + 1;
+
+using Field = std::array<int, CELLS>;
+
+int index_of(const HexMove& move) {
+    return move.x * SIZE + move.y;
 }
 
 int opponent_of(int colour) {
@@ -35,10 +92,10 @@ struct Node {
     int visits = 0;
     double wins = 0.0;
 
-    // Only root children receive a nonzero heuristic score.
-    double heuristic_score = 0.0;
+    Node* parent;
 
-    Node* parent = nullptr;
+    int depth;
+    bool ranked = false;
 
     std::vector<HexMove> untried_moves;
     std::vector<std::unique_ptr<Node>> children;
@@ -52,9 +109,40 @@ struct Node {
         : move(move),
           player_just_moved(player_just_moved),
           parent(parent),
+          depth(parent ? parent->depth + 1 : 0),
           untried_moves(board.legal_moves()) {
     }
 };
+
+// Progressive widening at the root and selected
+// deeper levels of the search tree.
+bool can_expand(const Node& node) {
+    if (node.untried_moves.empty()) {
+        return false;
+    }
+
+    const double k =
+        node.depth == 0
+            ? WIDENING_CONSTANT
+            : node.depth <= DEEP_LEVELS
+                ? DEEP_WIDENING
+                : 0.0;
+
+    if (k <= 0.0) {
+        return true;
+    }
+
+    const int limit = std::max(
+        1,
+        static_cast<int>(
+            k * std::sqrt(node.visits + 1.0)
+        )
+    );
+
+    return static_cast<int>(
+        node.children.size()
+    ) < limit;
+}
 
 double uct_score(
     const Node& parent,
@@ -64,10 +152,10 @@ double uct_score(
         return 1e9;
     }
 
-    double win_rate =
+    const double win_rate =
         child.wins / child.visits;
 
-    double exploration =
+    const double exploration =
         EXPLORATION *
         std::sqrt(
             std::log(
@@ -75,13 +163,7 @@ double uct_score(
             ) / child.visits
         );
 
-    // Progressive bias guides early visits and decreases
-    // as more simulation evidence becomes available.
-    const double bias =
-        PROGRESSIVE_BIAS * child.heuristic_score /
-        (child.visits + 1.0);
-
-    return win_rate + exploration + bias;
+    return win_rate + exploration;
 }
 
 Node* best_child(Node& node) {
@@ -89,7 +171,8 @@ Node* best_child(Node& node) {
     double best_score = -1e100;
 
     for (const auto& child : node.children) {
-        double score = uct_score(node, *child);
+        const double score =
+            uct_score(node, *child);
 
         if (score > best_score) {
             best_score = score;
@@ -100,29 +183,194 @@ Node* best_child(Node& node) {
     return best;
 }
 
-// Cap unreachable path costs at one more than
-// the total number of cells on the board.
 int bounded_path_cost(
     const HexBoard& board,
     int colour
 ) {
     return std::min(
         board.shortest_path_cost(colour),
-        HexBoard::SIZE * HexBoard::SIZE + 1
+        INF
     );
 }
 
-// Calculate, rank and normalise shortest-path scores
-// for every legal root move.
-RootScores rank_root_moves(
+// Calculate distances from one target edge using
+// 0-1 BFS.
+//
+// Friendly stones cost zero.
+// Empty cells cost one.
+// Enemy stones cannot be traversed.
+Field distance_field(
+    const Field& costs,
+    int colour,
+    bool far_edge
+) {
+    Field dist;
+    dist.fill(INF);
+
+    std::deque<int> queue;
+
+    const int edge =
+        far_edge ? SIZE - 1 : 0;
+
+    // Initialise the starting edge.
+    for (int i = 0; i < SIZE; ++i) {
+        const int id =
+            colour == HexBoard::RED
+                ? edge * SIZE + i
+                : i * SIZE + edge;
+
+        if (costs[id] == INF) {
+            continue;
+        }
+
+        dist[id] = costs[id];
+
+        if (costs[id] == 0) {
+            queue.push_front(id);
+        } else {
+            queue.push_back(id);
+        }
+    }
+
+    while (!queue.empty()) {
+        const int id = queue.front();
+        queue.pop_front();
+
+        for (const auto& next :
+             HexBoard::NEIGHBOUR_TABLE
+                 [id / SIZE][id % SIZE]) {
+
+            const int j = index_of(next);
+
+            if (costs[j] == INF) {
+                continue;
+            }
+
+            const int candidate =
+                dist[id] + costs[j];
+
+            if (candidate >= dist[j]) {
+                continue;
+            }
+
+            dist[j] = candidate;
+
+            if (costs[j] == 0) {
+                queue.push_front(j);
+            } else {
+                queue.push_back(j);
+            }
+        }
+    }
+
+    return dist;
+}
+
+// Connection information for one player.
+struct PathInfo {
+    int distance = INF;
+    Field through{};
+    double mobility = 0.0;
+};
+
+// Calculate ordinary shortest-path distances from
+// both target edges.
+//
+// This measures connection potential and mobility.
+// It is not the full Queenbee two-distance algorithm.
+PathInfo analyse_paths(
+    const HexBoard& board,
+    int colour
+) {
+    Field costs;
+
+    for (int i = 0; i < CELLS; ++i) {
+        const int value =
+            board.at(i / SIZE, i % SIZE);
+
+        costs[i] =
+            value == colour
+                ? 0
+                : value == HexBoard::EMPTY
+                    ? 1
+                    : INF;
+    }
+
+    const Field start =
+        distance_field(costs, colour, false);
+
+    const Field finish =
+        distance_field(costs, colour, true);
+
+    PathInfo info;
+    info.through.fill(INF);
+
+    // Find the cheapest connection between edges.
+    for (int i = 0; i < SIZE; ++i) {
+        const int id =
+            colour == HexBoard::RED
+                ? (SIZE - 1) * SIZE + i
+                : i * SIZE + SIZE - 1;
+
+        info.distance = std::min(
+            info.distance,
+            start[id]
+        );
+    }
+
+    if (info.distance == INF) {
+        return info;
+    }
+
+    // Evaluate the connection potential of each cell.
+    for (int i = 0; i < CELLS; ++i) {
+        if (start[i] == INF ||
+            finish[i] == INF) {
+            continue;
+        }
+
+        // Subtract the current cell cost because
+        // it is included in both distance fields.
+        info.through[i] = std::min(
+            INF,
+            start[i] + finish[i] - costs[i]
+        );
+
+        // Only empty cells represent future moves.
+        if (costs[i] != 1) {
+            continue;
+        }
+
+        const int slack =
+            info.through[i] - info.distance;
+
+        // Reward cheap and nearly cheap
+        // connecting opportunities.
+        if (slack == 0) {
+            info.mobility += 1.0;
+        } else if (slack == 1) {
+            info.mobility += 0.5;
+        } else if (slack == 2) {
+            info.mobility += 0.25;
+        }
+    }
+
+    // Keep mobility on a comparable scale.
+    info.mobility /= CELLS;
+
+    return info;
+}
+
+// Rank root moves using attack, defence
+// and connection mobility.
+void rank_root_moves(
     const HexBoard& board,
     int colour,
     std::vector<HexMove>& moves,
     std::mt19937& rng
 ) {
-    RootScores scores{};
-
-    const int opponent = opponent_of(colour);
+    const int opponent =
+        opponent_of(colour);
 
     const int own_before =
         bounded_path_cost(board, colour);
@@ -130,8 +378,12 @@ RootScores rank_root_moves(
     const int opp_before =
         bounded_path_cost(board, opponent);
 
-    // Randomise ties to avoid favouring a board edge.
-    std::shuffle(moves.begin(), moves.end(), rng);
+    // Randomise equal-scoring moves.
+    std::shuffle(
+        moves.begin(),
+        moves.end(),
+        rng
+    );
 
     std::vector<ScoredMove> ranked;
     ranked.reserve(moves.size());
@@ -140,105 +392,250 @@ RootScores rank_root_moves(
         HexBoard next = board;
         next.play(move, colour);
 
-        const int own_after =
-            bounded_path_cost(next, colour);
+        double score;
 
-        const int opp_after =
-            bounded_path_cost(next, opponent);
+        if (MOBILITY_WEIGHT == 0.0) {
+            // Original shortest-path evaluation.
+            score =
+                ATTACK_WEIGHT *
+                (own_before -
+                 bounded_path_cost(next, colour))
 
-        const double attack =
-            ATTACK_WEIGHT *
-            (own_before - own_after);
+                + DEFENCE_WEIGHT *
+                (bounded_path_cost(next, opponent)
+                 - opp_before);
 
-        const double defence =
-            DEFENCE_WEIGHT *
-            (opp_after - opp_before);
+        } else {
+            const PathInfo own =
+                analyse_paths(next, colour);
 
-        const double score = attack + defence;
+            const PathInfo opp =
+                analyse_paths(next, opponent);
+
+            const double attack =
+                ATTACK_WEIGHT *
+                (own_before - own.distance);
+
+            const double defence =
+                DEFENCE_WEIGHT *
+                (opp.distance - opp_before);
+
+            const double mobility =
+                MOBILITY_WEIGHT *
+                (own.mobility - opp.mobility);
+
+            score =
+                attack +
+                defence +
+                mobility;
+        }
 
         ranked.push_back({move, score});
     }
 
-    // Sort moves from highest to lowest heuristic score.
     std::stable_sort(
         ranked.begin(),
         ranked.end(),
-        [](const ScoredMove& a, const ScoredMove& b) {
+        [](const ScoredMove& a,
+           const ScoredMove& b) {
             return a.score > b.score;
         }
     );
 
-    if (ranked.empty()) {
-        return scores;
+    for (std::size_t i = 0;
+         i < ranked.size();
+         ++i) {
+        moves[i] = ranked[i].move;
     }
-
-    // Min-max normalisation.
-    const double max_score = ranked.front().score;
-    const double min_score = ranked.back().score;
-
-    const double range = max_score - min_score;
-
-    moves.clear();
-
-    for (const ScoredMove& entry : ranked) {
-        moves.push_back(entry.move);
-
-        // Convert the raw heuristic score to [0, 1].
-        // If all moves have equal scores, leave bias at zero.
-        if (range > 0.0) {
-            scores[cell_index(entry.move)] =
-                (entry.score - min_score) / range;
-        }
-    }
-
-    return scores;
 }
 
-// Standard random rollout policy.
-HexMove rollout_move(
+// Measure how relevant a cell is to a
+// player's cheapest connection.
+double path_pressure(
+    const PathInfo& info,
+    int id
+) {
+    if (info.distance == INF ||
+        info.through[id] == INF) {
+        return 0.0;
+    }
+
+    return 1.0 / (
+        1.0 + std::max(
+            0,
+            info.through[id] - info.distance
+        )
+    );
+}
+
+// Cheaper evaluation for deeper nodes
+// and guided rollout moves.
+double quick_score(
+    const HexMove& move,
+    const PathInfo& own,
+    const PathInfo& opp
+) {
+    const int id = index_of(move);
+
+    // Prioritise immediate winning moves.
+    if (own.through[id] == 1) {
+        return 1e6;
+    }
+
+    // Prioritise blocking immediate wins.
+    if (opp.through[id] == 1) {
+        return 1e5;
+    }
+
+    return
+        ATTACK_WEIGHT *
+        path_pressure(own, id)
+
+        + DEFENCE_WEIGHT *
+        path_pressure(opp, id);
+}
+
+// Rank moves deeper in the MCTS tree
+// without evaluating every hypothetical board.
+void rank_deep_moves(
     const HexBoard& board,
+    int colour,
+    std::vector<HexMove>& moves,
     std::mt19937& rng
 ) {
-    std::vector<HexMove> moves = board.legal_moves();
+    const PathInfo own =
+        analyse_paths(board, colour);
 
-    if (moves.empty()) {
-        return {-1, -1};
-    }
+    const PathInfo opp =
+        analyse_paths(
+            board,
+            opponent_of(colour)
+        );
 
-    std::uniform_int_distribution<int> distribution(
-        0,
-        static_cast<int>(moves.size()) - 1
+    std::shuffle(
+        moves.begin(),
+        moves.end(),
+        rng
     );
 
-    return moves[distribution(rng)];
+    std::stable_sort(
+        moves.begin(),
+        moves.end(),
+        [&](const HexMove& a,
+            const HexMove& b) {
+            return quick_score(a, own, opp)
+                > quick_score(b, own, opp);
+        }
+    );
 }
 
+// Optional shortest-path-guided rollout prefix,
+// followed by fast random full-board simulation.
 int simulate_game(
-    HexBoard board,
+    HexBoard& board,
     int colour_to_move,
     std::mt19937& rng
 ) {
-    while (board.empty_count() > 0) {
-        HexMove move = rollout_move(board, rng);
+    std::vector<HexMove> moves =
+        board.legal_moves();
 
-        if (move.x < 0 ||
-            !board.play(move, colour_to_move)) {
-            break;
+    std::shuffle(
+        moves.begin(),
+        moves.end(),
+        rng
+    );
+
+    // Guide the first few simulated moves.
+    for (int ply = 0;
+         ply < ROLLOUT_PLIES &&
+         !moves.empty();
+         ++ply) {
+
+        const PathInfo own =
+            analyse_paths(
+                board,
+                colour_to_move
+            );
+
+        const PathInfo opp =
+            analyse_paths(
+                board,
+                opponent_of(colour_to_move)
+            );
+
+        int best = 0;
+
+        const int count = std::min(
+            ROLLOUT_SAMPLE,
+            static_cast<int>(moves.size())
+        );
+
+        // Sample candidates instead of evaluating
+        // every possible rollout move.
+        for (int i = 1; i < count; ++i) {
+            if (quick_score(moves[i], own, opp) >
+                quick_score(moves[best], own, opp)) {
+                best = i;
+            }
         }
 
-        if (board.has_connection(colour_to_move)) {
+        std::swap(
+            moves[best],
+            moves.back()
+        );
+
+        if (!board.play(
+                moves.back(),
+                colour_to_move)) {
+            throw std::logic_error(
+                "Illegal guided move"
+            );
+        }
+
+        moves.pop_back();
+
+        if (board.has_connection(
+                colour_to_move)) {
             return colour_to_move;
         }
 
-        colour_to_move = opponent_of(colour_to_move);
+        colour_to_move =
+            opponent_of(colour_to_move);
+
+        std::shuffle(
+            moves.begin(),
+            moves.end(),
+            rng
+        );
     }
 
-    return HexBoard::EMPTY;
+    // Complete the remaining rollout randomly.
+    // Hex connections cannot be destroyed by
+    // placing additional stones.
+    for (const HexMove& move : moves) {
+        if (!board.play(
+                move,
+                colour_to_move)) {
+            throw std::logic_error(
+                "Illegal simulated move"
+            );
+        }
+
+        colour_to_move =
+            opponent_of(colour_to_move);
+    }
+
+    return board.winner();
 }
 
-MCTS::MCTS(int simulations, std::uint32_t seed)
+} // namespace
+
+MCTS::MCTS(
+    int simulations,
+    std::uint32_t seed
+)
     : simulations_(simulations),
-      seed_(std::random_device{}()),
+      seed_(seed),
       rng_(seed_) {
 
     if (simulations_ <= 0) {
@@ -252,18 +649,36 @@ HexMove MCTS::choose_move(
     const HexBoard& board,
     int colour
 ) {
+    if (colour != HexBoard::RED &&
+        colour != HexBoard::BLUE) {
+        throw std::invalid_argument(
+            "Invalid player colour"
+        );
+    }
+
+    const std::vector<HexMove> legal =
+        board.legal_moves();
+
+    if (legal.empty() ||
+        board.winner() != HexBoard::EMPTY) {
+        return {-1, -1};
+    }
 
     HexMove tactical_move;
 
-    // Play an immediate winning move if available.
+    // Play an immediate winning move.
     if (Heuristics::find_winning_move(
-            board, colour, tactical_move)) {
+            board,
+            colour,
+            tactical_move)) {
         return tactical_move;
     }
 
-    // Block an immediate opponent winning move.
+    // Block an immediate opponent win.
     if (Heuristics::find_forced_block(
-            board, colour, tactical_move)) {
+            board,
+            colour,
+            tactical_move)) {
         return tactical_move;
     }
 
@@ -274,14 +689,14 @@ HexMove MCTS::choose_move(
         nullptr
     );
 
-    // Rank root moves and retain their normalised scores.
-    const RootScores root_scores =
-        rank_root_moves(
-            board,
-            colour,
-            root.untried_moves,
-            rng_
-        );
+    rank_root_moves(
+        board,
+        colour,
+        root.untried_moves,
+        rng_
+    );
+
+    root.ranked = true;
 
     for (int iteration = 0;
          iteration < simulations_;
@@ -290,77 +705,99 @@ HexMove MCTS::choose_move(
         HexBoard simulation_board = board;
 
         Node* node = &root;
+
         int player_to_move = colour;
+        int result = HexBoard::EMPTY;
 
         // 1. SELECTION
-        while (node->untried_moves.empty() &&
-               !node->children.empty()) {
-
+        while (
+            result == HexBoard::EMPTY &&
+            !can_expand(*node) &&
+            !node->children.empty()
+        ) {
             node = best_child(*node);
 
             if (!simulation_board.play(
                     node->move,
                     node->player_just_moved)) {
-                break;
+                throw std::logic_error(
+                    "Illegal tree move"
+                );
             }
 
             player_to_move =
-                opponent_of(node->player_just_moved);
+                opponent_of(
+                    node->player_just_moved
+                );
 
-            if (simulation_board.winner() !=
-                HexBoard::EMPTY) {
-                break;
+            if (simulation_board.has_connection(
+                    node->player_just_moved)) {
+                result =
+                    node->player_just_moved;
             }
         }
 
         // 2. EXPANSION
-        if (!node->untried_moves.empty() &&
-            simulation_board.winner() == HexBoard::EMPTY) {
+        if (result == HexBoard::EMPTY &&
+            can_expand(*node)) {
 
-            // Expand ranked moves at the root.
-            // Use random expansion for deeper nodes.
+            // Evaluate promising moves at
+            // selected deeper tree levels.
+            if (!node->ranked &&
+                node->depth <= DEEP_LEVELS) {
+
+                rank_deep_moves(
+                    simulation_board,
+                    player_to_move,
+                    node->untried_moves,
+                    rng_
+                );
+
+                node->ranked = true;
+            }
+
             int selected = 0;
 
-            if (node != &root) {
-                std::uniform_int_distribution<int> distribution(
-                    0,
-                    static_cast<int>(
-                        node->untried_moves.size()
-                    ) - 1
-                );
+            // Use random expansion beyond
+            // the guided tree levels.
+            if (!node->ranked) {
+                std::uniform_int_distribution<int>
+                    distribution(
+                        0,
+                        static_cast<int>(
+                            node->untried_moves.size()
+                        ) - 1
+                    );
 
                 selected = distribution(rng_);
             }
 
-            HexMove move = node->untried_moves[selected];
+            const HexMove move =
+                node->untried_moves[selected];
 
             node->untried_moves.erase(
-                node->untried_moves.begin() + selected
+                node->untried_moves.begin()
+                + selected
             );
 
-            simulation_board.play(
-                move,
-                player_to_move
-            );
-
-            auto child = std::make_unique<Node>(
-                simulation_board,
-                move,
-                player_to_move,
-                node
-            );
-
-            // Store the normalised shortest-path score
-            // in each root child for progressive bias.
-            //
-            // Deeper nodes retain a score of zero because
-            // the board and player perspective have changed.
-            if (node == &root) {
-                child->heuristic_score =
-                    root_scores[cell_index(move)];
+            if (!simulation_board.play(
+                    move,
+                    player_to_move)) {
+                throw std::logic_error(
+                    "Illegal expansion move"
+                );
             }
 
-            Node* child_pointer = child.get();
+            auto child =
+                std::make_unique<Node>(
+                    simulation_board,
+                    move,
+                    player_to_move,
+                    node
+                );
+
+            Node* child_pointer =
+                child.get();
 
             node->children.push_back(
                 std::move(child)
@@ -368,13 +805,16 @@ HexMove MCTS::choose_move(
 
             node = child_pointer;
 
+            if (simulation_board.has_connection(
+                    player_to_move)) {
+                result = player_to_move;
+            }
+
             player_to_move =
                 opponent_of(player_to_move);
         }
 
         // 3. SIMULATION
-        int result = simulation_board.winner();
-
         if (result == HexBoard::EMPTY) {
             result = simulate_game(
                 simulation_board,
@@ -387,9 +827,13 @@ HexMove MCTS::choose_move(
         while (node != nullptr) {
             ++node->visits;
 
-            if (result == node->player_just_moved) {
+            if (result ==
+                node->player_just_moved) {
                 node->wins += 1.0;
-            } else if (result == HexBoard::EMPTY) {
+
+            } else if (
+                result == HexBoard::EMPTY
+            ) {
                 node->wins += 0.5;
             }
 
@@ -397,7 +841,7 @@ HexMove MCTS::choose_move(
         }
     }
 
-    // Select the most visited root child.
+    // Return the most visited root child.
     Node* best = nullptr;
 
     for (const auto& child : root.children) {
@@ -406,8 +850,6 @@ HexMove MCTS::choose_move(
             best = child.get();
         }
     }
-
-    std::vector<HexMove> legal = board.legal_moves();
 
     return best != nullptr
         ? best->move
