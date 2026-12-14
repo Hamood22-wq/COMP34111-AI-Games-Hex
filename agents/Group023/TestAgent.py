@@ -120,3 +120,17 @@ class MCTSLadder10(MCTSAgent):
 
 class MCTSLadder30(MCTSAgent):
     EXECUTABLE = "hex_ladder_30"
+
+class MCTSShortPathReference(MCTSAgent):
+    EXECUTABLE = "hex_shortpath_reference"
+
+
+class MCTSShortPathPlus(MCTSAgent):
+    EXECUTABLE = "hex_shortpath_plus"
+
+
+class MCTSShortPathTwo(MCTSAgent):
+    EXECUTABLE = "hex_shortpath_two"
+
+class MCTSShortPathTwoOnly(MCTSAgent):
+    EXECUTABLE = "hex_shortpath_two_only"
