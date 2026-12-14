@@ -1,0 +1,16 @@
+Game,ShortPath Starting Position,Winner,ShortPath Score,Base Score,Cumulative Wins,Cumulative Losses,Cumulative Win Rate (%),Game Duration (s)
+1,first,ShortPath,1,0,1,0,100.0,13.141
+2,second,ShortPath,1,0,2,0,100.0,10.522
+3,first,ShortPath,1,0,3,0,100.0,15.458
+4,second,ShortPath,1,0,4,0,100.0,9.265
+5,first,Base,0,1,4,1,80.0,10.376
+6,second,Base,0,1,4,2,66.67,9.498
+7,first,ShortPath,1,0,5,2,71.43,13.295
+8,second,ShortPath,1,0,6,2,75.0,13.817
+9,first,ShortPath,1,0,7,2,77.78,11.218
+10,second,Base,0,1,7,3,70.0,12.229
+11,first,ShortPath,1,0,8,3,72.73,11.829
+12,second,ShortPath,1,0,9,3,75.0,8.882
+13,first,Base,0,1,9,4,69.23,15.655
+14,second,ShortPath,1,0,10,4,71.43,17.672
+15,first,ShortPath,1,0,11,4,73.33,8.685
