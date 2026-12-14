@@ -94,4 +94,29 @@ class MCTSShortPath(MCTSAgent):
 
 class MCTSLocal(MCTSAgent):
     EXECUTABLE = "hex_local"
+
+class MCTSLadders(MCTSAgent):
+    EXECUTABLE = "hex_ladders"
     
+
+class MCTSLadder025(MCTSAgent):
+    EXECUTABLE = "hex_ladder_025"
+
+
+class MCTSLadder05(MCTSAgent):
+    EXECUTABLE = "hex_ladder_05"
+
+
+class MCTSLadder1(MCTSAgent):
+    EXECUTABLE = "hex_ladder_1"
+
+
+class MCTSLadder5(MCTSAgent):
+    EXECUTABLE = "hex_ladder_5"
+
+
+class MCTSLadder10(MCTSAgent):
+    EXECUTABLE = "hex_ladder_10"
+
+class MCTSLadder30(MCTSAgent):
+    EXECUTABLE = "hex_ladder_30"
