@@ -128,9 +128,5 @@ class MCTSShortPathReference(MCTSAgent):
 class MCTSShortPathPlus(MCTSAgent):
     EXECUTABLE = "hex_shortpath_plus"
 
-
-class MCTSShortPathTwo(MCTSAgent):
-    EXECUTABLE = "hex_shortpath_two"
-
-class MCTSShortPathTwoOnly(MCTSAgent):
-    EXECUTABLE = "hex_shortpath_two_only"
+class MCTSFull(MCTSAgent):
+    EXECUTABLE = "hex_full"
